@@ -11,6 +11,21 @@ How well do handcrafted acoustic features generalize to **unseen speakers** in e
 - **H3:** Results differ between grouped cross-validation and held-out actors; some emotions are consistently confused.
 
 
+## Research Overview & Findings
+
+### Experimental Overview
+
+![Experimental overview](assets/01_experimental_overview.png)
+
+### Iterative Research Process
+
+![Research journey and results](assets/02_research_journey.png)
+
+### Limitations & Conclusions
+
+![Limitations and conclusions](assets/03_conclusions.png)
+
+
 ## Experimental protocol
 - **Train / grouped CV:** actors 01–12; grouping by actor to prevent speaker leakage.
 - **Validation:** actors 13–18; fixed speaker-disjoint model comparison.
@@ -18,13 +33,6 @@ How well do handcrafted acoustic features generalize to **unseen speakers** in e
 - **Primary metric:** macro-F1. Also report balanced accuracy, per-class precision/recall/F1, confusion matrices, and fold-level variability.
 - **Baselines:** simple linear models, including logistic regression, compared with SVM and tree ensembles.
 - **Leakage control:** fit scalers, PCA, feature selection, and hyperparameter search **inside training folds** using sklearn pipelines. Never mix actors across folds.
-
-## Reproduce in Google Colab
-1. Download the RAVDESS **speech audio** from its official distribution, complying with the dataset license. Arrange source WAVs in the location expected by notebook 01; inspect that notebook's path discovery before running.
-2. In Google Drive create **one folder**: `MyDrive/speech-emotion-recognition-project/`.
-3. Upload the `notebooks/` folder (or open the notebooks in Colab) and run notebooks **01 → 07**, in order. The code uses `PROJECT_DIR = Path('/content/drive/MyDrive/speech-emotion-recognition-project')`.
-4. Install packages from `requirements.txt` or the notebook installation cells. Save exported CSV/JSON/model artifacts to the same Drive project folder.
-
 
 
 ## Notebook guide
@@ -39,13 +47,12 @@ How well do handcrafted acoustic features generalize to **unseen speakers** in e
 | 07 | SHAP/LIME interpretability **(separate Extra Trees analysis; not necessarily the frozen final model)** |
 
 
-## Dataset and Reproducibility
+
+## Dataset & Reproducibility
+
+### Data Availability
 
 This project uses the RAVDESS (Ryerson Audio-Visual Database of Emotional Speech and Song) dataset.
-
-### Data availability
-
-The dataset and precomputed acoustic features are available in the following Google Drive folder:
 
 [Download RAVDESS project data](https://drive.google.com/drive/folders/1hKh4K0K_2L4z0EoAl1wtNxoENnwth2yV?usp=sharing)
 
@@ -55,18 +62,31 @@ The folder contains:
 - `processed/ravdess_features.csv` — baseline acoustic features.
 - `processed/ravdess_metadata.csv` — dataset metadata.
 - `processed/ravdess_trimming_analysis.csv` — preprocessing analysis.
-- `processed/ravdess_v2_delta_rmsdiff_20261104/` — additional feature representations and trimming experiments.
+- `processed/ravdess_v2_delta_rmsdiff_20261104/` — enriched feature representations and trimming experiments.
 
-### Reproduction
+### Reproduce in Google Colab
 
-The experiments were developed in Google Colab using Python.
+1. Create a project folder in Google Drive:
 
-To reproduce the experiments:
+   `MyDrive/speech-emotion-recognition-project/`
 
-1. Download the project notebooks from this GitHub repository.
-2. Download the dataset and processed features from the Google Drive link above.
-3. Install the dependencies listed in `requirements.txt`.
-4. Configure `PROJECT_DIR` to point to the local project directory containing `data/`.
-5. Execute the notebooks in numerical order.
+2. Download the dataset and processed features from the link above, complying with the dataset licence.
+3. Upload or open the project notebooks in Google Colab.
+4. Install dependencies from `requirements.txt` or the notebook installation cells.
+5. Configure the project directory:
+
+```python
+PROJECT_DIR = Path(
+    "/content/drive/MyDrive/speech-emotion-recognition-project"
+)
+```
+
+6. Verify the source audio and processed data paths.
+7. Run notebooks **01 → 07** in numerical order.
+
+**Reproducibility settings:** SEED = 42, fixed speaker splits, frozen configurations, and exported CSV/JSON/joblib artefacts.
+
+**Note:** The notebooks use Google Drive-specific paths that must be adapted when running in a different environment.
+
 
 **Note:** The current notebooks use Google Drive paths specific to the original development environment. These paths must be adapted before running the notebooks in a different environment.
